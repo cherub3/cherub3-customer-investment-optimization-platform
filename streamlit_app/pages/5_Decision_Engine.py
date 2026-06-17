@@ -42,18 +42,6 @@ st.markdown("*Converts CLV + Churn Risk into actionable investment decisions wit
 st.markdown("---")
 
 
-st.warning(
-    "**⚠️ Model Limitation Disclosure (see Notebook 10–11 for full analysis)**\n\n"
-    "The churn probabilities driving this engine are produced by models with AUC-ROC ≈ 0.55 — "
-    "operationally near-random (coin flip = 0.50). The underlying churn classifier cannot reliably "
-    "distinguish which specific customers will return vs. lapse. The 25% retention success rate "
-    "assumed in ROI calculations is uncalibrated and has not been validated by A/B test.\n\n"
-    "**Use this engine for:** prioritisation by historical CLV (reliable) and directional segment "
-    "strategy (useful). **Do not use for:** deploying large-scale retention spend without first "
-    "running a controlled experiment to validate actual lift. All three scenario ROIs are currently "
-    "negative under actual model-derived assumptions."
-)
-st.markdown("---")
 
 try:
     action, sim = load_data()
