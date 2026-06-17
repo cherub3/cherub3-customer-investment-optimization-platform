@@ -2,17 +2,19 @@
 Page 5 — Customer Decision Engine
 Recommended actions, segment priorities, investment allocation.
 """
+import os
 import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from utils import DECISION
 
 st.set_page_config(page_title="Decision Engine", page_icon="🎯", layout="wide")
-
-ROOT     = Path(__file__).resolve().parent.parent.parent
-DECISION = ROOT / 'data' / 'decision_outputs'
 
 @st.cache_data
 def load_data():
@@ -39,6 +41,12 @@ PLAYBOOKS = {
 st.title("🎯 Customer Decision Engine")
 st.markdown("*Converts CLV + Churn Risk into actionable investment decisions with expected ROI.*")
 st.markdown("---")
+
+with st.expander("🔧 Path Debug", expanded=False):
+    st.write("Current working directory:", os.getcwd())
+    st.write("Resolved DECISION path:", str(DECISION))
+    st.write("customer_action_plan.csv exists:", (DECISION / "customer_action_plan.csv").exists())
+    st.write("executive_decision_simulation.csv exists:", (DECISION / "executive_decision_simulation.csv").exists())
 
 st.warning(
     "**⚠️ Model Limitation Disclosure (see Notebook 10–11 for full analysis)**\n\n"
@@ -129,5 +137,8 @@ try:
     st.download_button("⬇️ Download Action Plan (CSV)", csv,
                        "customer_action_plan_filtered.csv", "text/csv")
 
-except FileNotFoundError:
-    st.warning("⚠️ Run notebooks 08–09 first.")
+except FileNotFoundError as e:
+    st.error(f"⚠️ File not found: {e}")
+    st.info("Run notebooks 08–09 first to generate output files.")
+except Exception as e:
+    st.error(f"Unexpected error: {type(e).__name__}: {e}")

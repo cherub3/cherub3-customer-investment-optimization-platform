@@ -7,9 +7,12 @@ data/processed/*.parquet
 # Keep dashboard CSVs
 !data/processed/cohort_retention.csv
 !data/processed/cohort_revenue_retention.csv
+!data/processed/cohort_summary.csv
 !data/processed/customer_churn_scores.csv
 !data/processed/customer_clv_predictions.csv
 !data/processed/revenue_at_risk.csv
+!data/processed/shap_feature_importance.csv
+!data/processed/survival_analysis.csv
 
 !data/decision_outputs/customer_action_plan.csv
 !data/decision_outputs/executive_decision_simulation.csv
