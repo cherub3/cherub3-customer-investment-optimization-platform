@@ -2,7 +2,6 @@
 Page 6 — Customer Explorer
 Search by customer_unique_id. Full profile: CLV, churn, RAR, segment, recommendation.
 """
-import os
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -44,12 +43,6 @@ st.title("🔍 Customer Explorer")
 st.markdown("*Search any customer by ID to see their complete profile, CLV, churn risk, and recommended action.*")
 st.markdown("---")
 
-with st.expander("🔧 Path Debug", expanded=False):
-    st.write("Current working directory:", os.getcwd())
-    st.write("Resolved DECISION path:", str(DECISION))
-    st.write("customer_action_plan.csv exists:", (DECISION / "customer_action_plan.csv").exists())
-    st.write("revenue_at_risk.csv exists:", (PROCESSED / "revenue_at_risk.csv").exists())
-    st.write("survival_analysis.csv exists:", (PROCESSED / "survival_analysis.csv").exists())
 
 try:
     merged = load_all()

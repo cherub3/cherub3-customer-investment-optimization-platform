@@ -2,7 +2,6 @@
 Page 2 — CLV Intelligence
 Customer value ranking, CLV explorer, model outputs.
 """
-import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -27,11 +26,6 @@ st.title("💎 CLV Intelligence")
 st.markdown("*12-month predicted customer lifetime value. Ensemble of BG/NBD + XGBoost.*")
 st.markdown("---")
 
-with st.expander("🔧 Path Debug", expanded=False):
-    st.write("Current working directory:", os.getcwd())
-    st.write("Resolved PROCESSED path:", str(PROCESSED))
-    st.write("customer_clv_predictions.csv exists:", (PROCESSED / "customer_clv_predictions.csv").exists())
-    st.write("revenue_at_risk.csv exists:", (PROCESSED / "revenue_at_risk.csv").exists())
 
 try:
     df = load_data()

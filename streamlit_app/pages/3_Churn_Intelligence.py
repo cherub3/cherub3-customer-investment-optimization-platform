@@ -2,7 +2,6 @@
 Page 3 — Churn Intelligence
 High-risk customers, churn score distribution, SHAP insights.
 """
-import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -33,12 +32,6 @@ st.title("⚠️ Churn Intelligence")
 st.markdown("*Who is churning and why? XGBoost classifier with SHAP explanations.*")
 st.markdown("---")
 
-with st.expander("🔧 Path Debug", expanded=False):
-    st.write("Current working directory:", os.getcwd())
-    st.write("Resolved PROCESSED path:", str(PROCESSED))
-    st.write("customer_churn_scores.csv exists:", (PROCESSED / "customer_churn_scores.csv").exists())
-    st.write("shap_feature_importance.csv exists:", (PROCESSED / "shap_feature_importance.csv").exists())
-    st.write("revenue_at_risk.csv exists:", (PROCESSED / "revenue_at_risk.csv").exists())
 
 try:
     df = load_churn()

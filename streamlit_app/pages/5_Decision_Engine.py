@@ -2,7 +2,6 @@
 Page 5 — Customer Decision Engine
 Recommended actions, segment priorities, investment allocation.
 """
-import os
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -42,11 +41,6 @@ st.title("🎯 Customer Decision Engine")
 st.markdown("*Converts CLV + Churn Risk into actionable investment decisions with expected ROI.*")
 st.markdown("---")
 
-with st.expander("🔧 Path Debug", expanded=False):
-    st.write("Current working directory:", os.getcwd())
-    st.write("Resolved DECISION path:", str(DECISION))
-    st.write("customer_action_plan.csv exists:", (DECISION / "customer_action_plan.csv").exists())
-    st.write("executive_decision_simulation.csv exists:", (DECISION / "executive_decision_simulation.csv").exists())
 
 st.warning(
     "**⚠️ Model Limitation Disclosure (see Notebook 10–11 for full analysis)**\n\n"

@@ -2,7 +2,6 @@
 Page 4 — Revenue at Risk
 Risk concentration, segment risk, waterfall view.
 """
-import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -25,11 +24,6 @@ st.title("🔥 Revenue at Risk")
 st.markdown("*Revenue at Risk = Predicted CLV × Churn Probability. Financial exposure from potential churn.*")
 st.markdown("---")
 
-with st.expander("🔧 Path Debug", expanded=False):
-    st.write("Current working directory:", os.getcwd())
-    st.write("Resolved PROCESSED path:", str(PROCESSED))
-    st.write("revenue_at_risk.csv exists:", (PROCESSED / "revenue_at_risk.csv").exists())
-    st.write("customer_action_plan.csv exists:", (DECISION / "customer_action_plan.csv").exists())
 
 try:
     rar, action = load_data()

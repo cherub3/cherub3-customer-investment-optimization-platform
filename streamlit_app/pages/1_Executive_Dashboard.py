@@ -2,7 +2,6 @@
 Page 1 — Executive Dashboard
 KPIs: Customers, Revenue, CLV, Revenue-at-Risk
 """
-import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -27,12 +26,6 @@ st.markdown("*Business-level view of customer value, retention health, and reven
 st.markdown("---")
 
 # ── Debug (remove after confirming deployment works) ─────────────────────
-with st.expander("🔧 Path Debug", expanded=False):
-    st.write("Current working directory:", os.getcwd())
-    st.write("Resolved PROCESSED path:", str(PROCESSED))
-    st.write("revenue_at_risk.csv exists:", (PROCESSED / "revenue_at_risk.csv").exists())
-    st.write("customer_action_plan.csv exists:", (DECISION / "customer_action_plan.csv").exists())
-    st.write("cohort_summary.csv exists:", (PROCESSED / "cohort_summary.csv").exists())
 
 try:
     rar, action, cohort = load_data()
@@ -86,14 +79,19 @@ try:
 
     with col3:
         st.subheader("Revenue at Risk by Segment")
-        if "decision_segment" in rar.columns:
-            rar_seg = rar.groupby("decision_segment")["revenue_at_risk"].sum().reset_index()
-            rar_seg.columns = ["Segment", "Revenue at Risk"]
-            fig = px.bar(rar_seg.sort_values("Revenue at Risk", ascending=True),
-                         x="Revenue at Risk", y="Segment", orientation="h",
-                         color="Segment", height=350)
-            fig.update_layout(showlegend=False)
-            st.plotly_chart(fig, use_container_width=True)
+        rar_seg = (action.groupby("decision_segment")["revenue_at_risk"]
+                   .sum().reset_index()
+                   .rename(columns={"decision_segment": "Segment", "revenue_at_risk": "Revenue at Risk"}))
+        color_map = {
+            "VIP_AT_RISK": "#EF4444", "LOYAL_CORE": "#16A34A",
+            "FUTURE_CHAMPIONS": "#2563EB", "DORMANT_VALUE": "#D97706",
+            "LOW_VALUE_TRANSIENT": "#94A3B8"
+        }
+        fig = px.bar(rar_seg.sort_values("Revenue at Risk", ascending=True),
+                     x="Revenue at Risk", y="Segment", orientation="h",
+                     color="Segment", color_discrete_map=color_map, height=350)
+        fig.update_layout(showlegend=False)
+        st.plotly_chart(fig, use_container_width=True)
 
     with col4:
         st.subheader("Monthly Customer Acquisition")
