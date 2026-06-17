@@ -1,0 +1,5 @@
+Scenario,Description,Retention Improvement,Customers Retained,Investment (BRL),Revenue Saved (BRL),Incremental Profit (BRL),ROI,Break-even Retention Rate
+Baseline (No Investment),Current state — no targeted retention effort,0%,0,0,0,0,N/A,0.0%
+Scenario A: +5% Retention,Light-touch campaign: email + vouchers for VIP_AT_RISK only,5%,4148,6443,7551,3021,-0.5x,10.7%
+Scenario B: +10% Retention,Full campaign for VIP_AT_RISK + LOYAL_CORE + DORMANT_VALUE,10%,8296,11276,15103,6041,-0.5x,18.7%
+Scenario C: +15% Retention,All-segments campaign with full personalisation,15%,12445,16109,22654,9062,-0.4x,26.7%

@@ -1,0 +1,17 @@
+feature,mean_shap
+payment_installments,0.7126718
+region_Southeast,0.6973166
+review_score,0.5880819
+region_South,0.42157614
+days_since_first,0.2524613
+region_Northeast,0.24120513
+freight_pct,0.21604228
+used_credit_card,0.21000323
+order_revenue,0.18545702
+delivery_delay_days,0.15217721
+used_boleto,0.10067532
+delivered_late,0.065719545
+used_voucher,0.046518374
+region_North,0.04115696
+n_items,0.027627204
+n_unique_categories,0.0053229625

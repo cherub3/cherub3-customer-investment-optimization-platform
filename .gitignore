@@ -1,26 +1,15 @@
-# Python
-__pycache__/
-*.pyc
-
-# Jupyter
-.ipynb_checkpoints/
-
-# VS Code
-.vscode/
-
-# Data
+# Raw data
 dataset/
-data/
 
-# Parquet
-*.parquet
+# Ignore large intermediate files
+data/processed/*.parquet
 
-# CSV outputs
-data/**/*.csv
+# Keep dashboard CSVs
+!data/processed/cohort_retention.csv
+!data/processed/cohort_revenue_retention.csv
+!data/processed/customer_churn_scores.csv
+!data/processed/customer_clv_predictions.csv
+!data/processed/revenue_at_risk.csv
 
-# Streamlit cache
-.streamlit/
-
-# OS
-.DS_Store
-Thumbs.db
+!data/decision_outputs/customer_action_plan.csv
+!data/decision_outputs/executive_decision_simulation.csv
